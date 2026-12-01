@@ -11,3 +11,6 @@ dependencies = [
     "opencv-python>=4.11.0.86",
     "tyro>=1.0.4",
 ]
+
+[dependency-groups]
+notebook = ["jupyterlab>=4", "sympy>=1.14"]

@@ -222,6 +222,9 @@ G = model.actuator("slide").gear[0]
 3. Collect the coefficients of the four state errors in *A* and the coefficients of *u* in *B*, so that ż ≈ Az + Bu.
    Implement your expressions in `linearize(model)` in `mujoco_cartpole.py`.
    **Check your signs:** starting exactly upright, which way do the cart and pole initially accelerate under a small positive command?
+   Once you have derived *A* and *B* on paper, you can check your work in the optional [SymPy notebook](cartpole-jacobian.ipynb).
+   It works through the pendulum first, then lets you compare the cart-pole matrices with your own `linearize(model)`.
+   To open it from the lab directory, run `uv run --isolated --group notebook jupyter lab cartpole-jacobian.ipynb`.
 4. Start with `Q = np.eye(4)` and `R = np.eye(1)`, then enable `K, _, _ = control.lqr(A, B, Q, R)` in `one_run()`.
 
 Run the same script again.
@@ -231,3 +234,6 @@ Did you manage to balance the cartpole?
   <source src="assets/mujoco-controlled.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
+
+To see the cart catch a leaning pole, try adding `data.joint("hinge").qpos[0] += 0.05` just before `mujoco.mj_forward(model, data)` in `sim_reset()`.
+Try the same release with different weights in *Q* and *R* and see if you can get the cart back to the centre faster.
