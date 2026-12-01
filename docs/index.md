@@ -8,6 +8,7 @@
 * [lab6](hw2-public/index.md) (also the homework about PID controllers)
 * [lab7](lab7-public/lab7.md)
 * [lab8](lab8-public/lab8.md)
+* [lab9](lab9-public/lab9.md)
 
 # Homeworks
 
