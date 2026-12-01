@@ -1,4 +1,4 @@
-<!-- Cartpole Model with Pole Control -->
+<!-- Planar cart-pole model -->
 
 <mujoco model='test_cartpole'>
   <compiler inertiafromgeom='true' coordinate='local' angle='degree'/>

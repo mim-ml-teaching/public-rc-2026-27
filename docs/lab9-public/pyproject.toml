@@ -9,4 +9,5 @@ dependencies = [
     "mujoco>=3.3.7",
     "numpy>=2.2.6",
     "opencv-python>=4.11.0.86",
+    "tyro>=1.0.4",
 ]
