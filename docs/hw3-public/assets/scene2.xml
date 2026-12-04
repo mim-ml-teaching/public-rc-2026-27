@@ -1,0 +1,125 @@
+<mujoco model="Skydio X2 scene">
+  <include file="x2.xml"/>
+
+  <default>
+    <default class="gate_tag">
+      <!-- Rotate the cube face so the printed top-left points up and left in gate axes. -->
+      <geom axisangle="1 0 0 90"/>
+    </default>
+  </default>
+
+  <statistic center="0 0 0.1" extent="0.6" meansize=".05"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-20" elevation="-20" ellipsoidinertia="true"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <texture type="2d" name="aruco_tag" file="marker_0.png"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="aruco_material" texture="aruco_tag" texuniform="true" reflectance="0"/>
+    
+    <!-- Gate 0 markers (0-3) -->
+    <texture name="tex_0" type="cube" fileright="marker_0.png"/> <material name="mat_0" texture="tex_0" texuniform="true"/>
+    <texture name="tex_1" type="cube" fileright="marker_1.png"/> <material name="mat_1" texture="tex_1" texuniform="true"/>
+    <texture name="tex_2" type="cube" fileright="marker_2.png"/> <material name="mat_2" texture="tex_2" texuniform="true"/>
+    <texture name="tex_3" type="cube" fileright="marker_3.png"/> <material name="mat_3" texture="tex_3" texuniform="true"/>
+    
+    <!-- Gate 1 markers (4-7) -->
+    <texture name="tex_4" type="cube" fileright="marker_4.png"/> <material name="mat_4" texture="tex_4" texuniform="true"/>
+    <texture name="tex_5" type="cube" fileright="marker_5.png"/> <material name="mat_5" texture="tex_5" texuniform="true"/>
+    <texture name="tex_6" type="cube" fileright="marker_6.png"/> <material name="mat_6" texture="tex_6" texuniform="true"/>
+    <texture name="tex_7" type="cube" fileright="marker_7.png"/> <material name="mat_7" texture="tex_7" texuniform="true"/>
+    
+    <!-- Gate 2 markers (8-11) -->
+    <texture name="tex_8" type="cube" fileright="marker_8.png"/> <material name="mat_8" texture="tex_8" texuniform="true"/>
+    <texture name="tex_9" type="cube" fileright="marker_9.png"/> <material name="mat_9" texture="tex_9" texuniform="true"/>
+    <texture name="tex_10" type="cube" fileright="marker_10.png"/> <material name="mat_10" texture="tex_10" texuniform="true"/>
+    <texture name="tex_11" type="cube" fileright="marker_11.png"/> <material name="mat_11" texture="tex_11" texuniform="true"/>
+
+    <!-- Gate 3 markers (12-15) -->
+    <texture name="tex_12" type="cube" fileright="marker_12.png"/> <material name="mat_12" texture="tex_12" texuniform="true"/>
+    <texture name="tex_13" type="cube" fileright="marker_13.png"/> <material name="mat_13" texture="tex_13" texuniform="true"/>
+    <texture name="tex_14" type="cube" fileright="marker_14.png"/> <material name="mat_14" texture="tex_14" texuniform="true"/>
+    <texture name="tex_15" type="cube" fileright="marker_15.png"/> <material name="mat_15" texture="tex_15" texuniform="true"/>
+
+    <!-- Gate 4 markers (16-19) -->
+    <texture name="tex_16" type="cube" fileright="marker_16.png"/> <material name="mat_16" texture="tex_16" texuniform="true"/>
+    <texture name="tex_17" type="cube" fileright="marker_17.png"/> <material name="mat_17" texture="tex_17" texuniform="true"/>
+    <texture name="tex_18" type="cube" fileright="marker_18.png"/> <material name="mat_18" texture="tex_18" texuniform="true"/>
+    <texture name="tex_19" type="cube" fileright="marker_19.png"/> <material name="mat_19" texture="tex_19" texuniform="true"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    
+    <!-- Five nominal centers on a 7.3 m radius arc, spaced by 22.5 degrees. -->
+    <body name="red_gate" pos="-2.000000 0.000000 3" euler="0 0 -45">
+      <geom type="box" pos="0 -0.6 0" size="0.05 0.05 0.6" rgba="1 0 0 1"/>
+      <geom type="box" pos="0 0.6 0" size="0.05 0.05 0.6" rgba="1 0 0 1"/>
+      <geom type="box" pos="0 0 0.65" size="0.05 0.65 0.05" rgba="1 0 0 1"/>
+      <geom type="box" pos="0 0 -0.65" size="0.05 0.65 0.05" rgba="1 0 0 1"/>
+      <!-- Markers 0-3 -->
+      <geom class="gate_tag" type="box" material="mat_0" pos="0.01 0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_1" pos="0.01 -0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_2" pos="0.01 -0.6 -0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_3" pos="0.01 0.6 -0.65" size=".1 .1 .1"/>
+    </body>
+
+    <body name="green_gate" pos="-4.368290 1.582441 3" euler="0 0 -22.5">
+      <geom type="box" pos="0 -0.6 0" size="0.05 0.05 0.6" rgba="0 1 0 1"/>
+      <geom type="box" pos="0 0.6 0" size="0.05 0.05 0.6" rgba="0 1 0 1"/>
+      <geom type="box" pos="0 0 0.65" size="0.05 0.65 0.05" rgba="0 1 0 1"/>
+      <geom type="box" pos="0 0 -0.65" size="0.05 0.65 0.05" rgba="0 1 0 1"/>
+      <!-- Markers 4-7 -->
+      <geom class="gate_tag" type="box" material="mat_4" pos="0.01 0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_5" pos="0.01 -0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_6" pos="0.01 -0.6 -0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_7" pos="0.01 0.6 -0.65" size=".1 .1 .1"/>
+    </body>
+
+
+    <body name="blue_gate" pos="-7.161880 2.138120 3" euler="0 0 0">
+      <geom type="box" pos="0 -0.6 0" size="0.05 0.05 0.6" rgba="0 0 1 1"/>
+      <geom type="box" pos="0 0.6 0" size="0.05 0.05 0.6" rgba="0 0 1 1"/>
+      <geom type="box" pos="0 0 0.65" size="0.05 0.65 0.05" rgba="0 0 1 1"/>
+      <geom type="box" pos="0 0 -0.65" size="0.05 0.65 0.05" rgba="0 0 1 1"/>
+      <!-- Markers 8-11 -->
+      <geom class="gate_tag" type="box" material="mat_8" pos="0.01 0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_9" pos="0.01 -0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_10" pos="0.01 -0.6 -0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_11" pos="0.01 0.6 -0.65" size=".1 .1 .1"/>
+    </body>
+
+    <body name="amber_gate" pos="-9.955469 1.582441 3" euler="0 0 22.5">
+      <geom type="box" pos="0 -0.6 0" size="0.05 0.05 0.6" rgba="1 0.65 0.1 1"/>
+      <geom type="box" pos="0 0.6 0" size="0.05 0.05 0.6" rgba="1 0.65 0.1 1"/>
+      <geom type="box" pos="0 0 0.65" size="0.05 0.65 0.05" rgba="1 0.65 0.1 1"/>
+      <geom type="box" pos="0 0 -0.65" size="0.05 0.65 0.05" rgba="1 0.65 0.1 1"/>
+      <!-- Markers 12-15 -->
+      <geom class="gate_tag" type="box" material="mat_12" pos="0.01 0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_13" pos="0.01 -0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_14" pos="0.01 -0.6 -0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_15" pos="0.01 0.6 -0.65" size=".1 .1 .1"/>
+    </body>
+
+    <body name="violet_gate" pos="-12.323759 0.000000 3" euler="0 0 45">
+      <geom type="box" pos="0 -0.6 0" size="0.05 0.05 0.6" rgba="0.75 0.3 1 1"/>
+      <geom type="box" pos="0 0.6 0" size="0.05 0.05 0.6" rgba="0.75 0.3 1 1"/>
+      <geom type="box" pos="0 0 0.65" size="0.05 0.65 0.05" rgba="0.75 0.3 1 1"/>
+      <geom type="box" pos="0 0 -0.65" size="0.05 0.65 0.05" rgba="0.75 0.3 1 1"/>
+      <!-- Markers 16-19 -->
+      <geom class="gate_tag" type="box" material="mat_16" pos="0.01 0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_17" pos="0.01 -0.6 0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_18" pos="0.01 -0.6 -0.65" size=".1 .1 .1"/>
+      <geom class="gate_tag" type="box" material="mat_19" pos="0.01 0.6 -0.65" size=".1 .1 .1"/>
+    </body>
+
+  </worldbody>
+</mujoco>
